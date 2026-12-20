@@ -28,7 +28,7 @@
     "zod": "^4.0.0"
   },
   "devDependencies": {
-    "@types/node": "^24.0.0",
+    "@types/node": "^26.6.12",
     "@types/node-cron": "^4.6.0",
     "@types/pg": "^8.23.1",
     "@types/web-push": "^3.6.4",
