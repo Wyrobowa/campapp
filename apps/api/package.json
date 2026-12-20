@@ -16,8 +16,8 @@
   },
   "dependencies": {
     "@campapp/shared": "*",
-    "@hono/node-server": "^1.19.15",
-    "@hono/zod-validator": "^0.4.3",
+    "@hono/node-server": "^2.1.13",
+    "@hono/zod-validator": "^0.9.1",
     "better-auth": "^1.7.2",
     "dotenv": "^17.4.2",
     "drizzle-orm": "^0.45.2",
@@ -32,11 +32,11 @@
     "@types/node-cron": "^3.0.11",
     "@types/pg": "^8.11.10",
     "@types/web-push": "^3.6.4",
-    "@vitest/coverage-v8": "^4.1.6",
+    "@vitest/coverage-v8": "^4.1.12",
     "drizzle-kit": "^0.31.1",
     "esbuild": "^0.28.2",
     "tsx": "^4.19.4",
     "typescript": "~6.0.2",
-    "vitest": "^4.1.6"
+    "vitest": "^4.1.12"
   }
 }
