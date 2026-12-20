@@ -20,22 +20,22 @@
     "@hono/zod-validator": "^0.9.1",
     "better-auth": "^1.7.2",
     "dotenv": "^17.4.2",
-    "drizzle-orm": "^0.45.2",
+    "drizzle-orm": "^0.45.4",
     "hono": "^4.12.34",
-    "node-cron": "^4.2.1",
-    "pg": "^8.13.3",
+    "node-cron": "^4.6.0",
+    "pg": "^8.23.1",
     "web-push": "^3.6.7",
     "zod": "^4.0.0"
   },
   "devDependencies": {
     "@types/node": "^24.0.0",
-    "@types/node-cron": "^3.0.11",
-    "@types/pg": "^8.11.10",
+    "@types/node-cron": "^4.6.0",
+    "@types/pg": "^8.23.1",
     "@types/web-push": "^3.6.4",
     "@vitest/coverage-v8": "^4.1.12",
     "drizzle-kit": "^0.31.1",
     "esbuild": "^0.28.2",
-    "tsx": "^4.19.4",
+    "tsx": "^4.23.16",
     "typescript": "~6.0.2",
     "vitest": "^4.1.12"
   }
