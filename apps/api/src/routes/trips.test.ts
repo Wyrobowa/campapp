@@ -6,23 +6,30 @@ import type { AppVariables } from '../types.js';
 
 // ── mocks ──────────────────────────────────────────────────────────
 // SELECT chain:  db.select().from().where()  →  selectWhere resolves to rows
+// COLLABORATORS:  db.select().from().innerJoin().where()  →  joinWhere resolves to rows
 // INSERT chain:  db.insert().values().returning()  →  insertReturn resolves to rows
 // UPDATE chain:  db.update().set().where().returning()  →  mutateReturn resolves to rows
 // DELETE chain:  db.delete().where().returning()  →  mutateReturn resolves to rows
 
-const { mockDb, selectWhere, insertReturn, mutateReturn } = vi.hoisted(() => {
+const { mockDb, selectWhere, joinWhere, insertReturn, mutateReturn } = vi.hoisted(() => {
   const selectWhere = vi.fn();
+  const joinWhere = vi.fn();
   const insertReturn = vi.fn();
   const mutateReturn = vi.fn();
 
   const mutateWhere = vi.fn(() => ({ returning: mutateReturn }));
   const mockDb = {
-    select: vi.fn(() => ({ from: vi.fn(() => ({ where: selectWhere })) })),
+    select: vi.fn(() => ({
+      from: vi.fn(() => ({
+        where: selectWhere,
+        innerJoin: vi.fn(() => ({ where: joinWhere })),
+      })),
+    })),
     insert: vi.fn(() => ({ values: vi.fn(() => ({ returning: insertReturn })) })),
     update: vi.fn(() => ({ set: vi.fn(() => ({ where: mutateWhere })) })),
     delete: vi.fn(() => ({ where: mutateWhere })),
   };
-  return { mockDb, selectWhere, insertReturn, mutateReturn };
+  return { mockDb, selectWhere, joinWhere, insertReturn, mutateReturn };
 });
 
 vi.mock('../db/index.js', () => ({ db: mockDb }));
@@ -56,13 +63,15 @@ const trip = {
 
 beforeEach(() => {
   vi.clearAllMocks();
+  joinWhere.mockResolvedValue([]);
 });
 
 // ── tests ──────────────────────────────────────────────────────────
 
 describe('GET /api/trips', () => {
   it('returns the list of trips', async () => {
-    selectWhere.mockResolvedValue([trip]);
+    // First select finds trips shared with the user, second loads the trips.
+    selectWhere.mockResolvedValueOnce([]).mockResolvedValueOnce([trip]);
     const res = await makeApp().request('/api/trips');
     expect(res.status).toBe(200);
     const body = await res.json();
@@ -112,6 +121,7 @@ describe('GET /api/trips/:id', () => {
 
 describe('PUT /api/trips/:id', () => {
   it('updates and returns the trip', async () => {
+    selectWhere.mockResolvedValue([trip]);
     mutateReturn.mockResolvedValue([{ ...trip, name: 'Updated' }]);
     const res = await makeApp().request('/api/trips/trip-1', {
       method: 'PUT',
@@ -124,7 +134,7 @@ describe('PUT /api/trips/:id', () => {
   });
 
   it('returns 404 when trip belongs to another user', async () => {
-    mutateReturn.mockResolvedValue([]);
+    selectWhere.mockResolvedValueOnce([{ ...trip, userId: 'user-2' }]).mockResolvedValueOnce([]);
     const res = await makeApp().request('/api/trips/other-trip', {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },

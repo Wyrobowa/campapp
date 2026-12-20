@@ -11,6 +11,7 @@ const validGearItem = {
 
 const validTrip = {
   id: 'trip-1',
+  userId: 'user-1',
   name: 'Weekend camp',
   date: '2025-08-01',
   items: [validGearItem],
@@ -23,8 +24,12 @@ describe('GearItemSchema', () => {
     expect(GearItemSchema.safeParse(validGearItem).success).toBe(true);
   });
 
-  it('rejects an invalid category', () => {
-    expect(GearItemSchema.safeParse({ ...validGearItem, category: 'vehicle' }).success).toBe(false);
+  it('accepts a custom category', () => {
+    expect(GearItemSchema.safeParse({ ...validGearItem, category: 'vehicle' }).success).toBe(true);
+  });
+
+  it('rejects an empty category', () => {
+    expect(GearItemSchema.safeParse({ ...validGearItem, category: '' }).success).toBe(false);
   });
 
   it('rejects zero quantity', () => {
