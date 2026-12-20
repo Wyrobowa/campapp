@@ -1,5 +1,5 @@
 import cron from 'node-cron';
-import webpush from 'web-push';
+import * as webpush from 'web-push';
 import { eq } from 'drizzle-orm';
 import { db } from '../db/index.js';
 import { trips, pushSubscriptions } from '../db/schema.js';
