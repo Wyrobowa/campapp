@@ -20,7 +20,7 @@
     "node": ">=22"
   },
   "dependencies": {
-    "drizzle-orm": "^0.45.2"
+    "drizzle-orm": "^0.45.4"
   },
   "overrides": {
     "@esbuild-kit/core-utils": {
