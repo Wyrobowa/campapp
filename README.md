@@ -177,6 +177,8 @@ DATABASE_URL=postgresql://...?sslmode=require
 BETTER_AUTH_SECRET=<random 32+ char string>
 BETTER_AUTH_URL=http://localhost:3000
 FRONTEND_URL=http://localhost:5173
+RESEND_API_KEY=            # needed to send verification and password emails
+RESEND_FROM_EMAIL=         # sender on a domain verified in Resend
 PORT=3000
 
 # apps/web/.env

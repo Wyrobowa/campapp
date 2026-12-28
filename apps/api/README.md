@@ -45,6 +45,8 @@ Managed by better-auth. See [better-auth docs](https://better-auth.com) for the 
 | `BETTER_AUTH_SECRET` | Random secret (32+ chars) for session signing |
 | `BETTER_AUTH_URL` | API base URL (e.g. `http://localhost:3000`) |
 | `FRONTEND_URL` | Web app origin for CORS (e.g. `http://localhost:5173`) |
+| `RESEND_API_KEY` | [Resend](https://resend.com) key. Without it no email is sent, so new users can't sign in |
+| `RESEND_FROM_EMAIL` | Sender address, on a domain verified in Resend |
 | `PORT` | Port to listen on (default: `3000`) |
 
 Copy `.env.example` to `.env` and fill in the values.

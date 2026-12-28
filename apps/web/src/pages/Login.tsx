@@ -4,6 +4,9 @@ import { authClient } from '../lib/auth-client';
 import { Input } from '../components/ui/Input';
 import { Button } from '../components/ui/Button';
 
+// A full address, because the link in the email may open on the API's own domain.
+const afterVerifying = () => `${window.location.origin}/login`;
+
 export function Login() {
   const navigate = useNavigate();
   const [mode, setMode] = useState<'signin' | 'signup'>('signin');
@@ -14,6 +17,7 @@ export function Login() {
   const [loading, setLoading] = useState(false);
   const [unverified, setUnverified] = useState(false);
   const [resendSent, setResendSent] = useState(false);
+  const [resendFailed, setResendFailed] = useState(false);
   const [signedUp, setSignedUp] = useState(false);
 
   const handleSubmit = async (e: React.SyntheticEvent<HTMLFormElement>) => {
@@ -23,7 +27,12 @@ export function Login() {
     setLoading(true);
     try {
       if (mode === 'signup') {
-        const { error: err } = await authClient.signUp.email({ name, email, password });
+        const { error: err } = await authClient.signUp.email({
+          name,
+          email,
+          password,
+          callbackURL: afterVerifying(),
+        });
         if (err) throw new Error(err.message);
         setSignedUp(true);
         return;
@@ -47,13 +56,16 @@ export function Login() {
 
   const handleResend = async () => {
     setResendSent(false);
+    setResendFailed(false);
     try {
-       
-      await authClient.sendVerificationEmail({ email, callbackURL: '/' });
-      setResendSent(true);
+      const { error: err } = await authClient.sendVerificationEmail({
+        email,
+        callbackURL: afterVerifying(),
+      });
+      if (err) setResendFailed(true);
+      else setResendSent(true);
     } catch {
-      // silently fail — avoid leaking whether email exists
-      setResendSent(true);
+      setResendFailed(true);
     }
   };
 
@@ -97,6 +109,11 @@ export function Login() {
             <p className="text-sm text-gray-700">
               Your email <strong>{email}</strong> hasn't been verified yet.
             </p>
+            {resendFailed && (
+              <p role="alert" className="text-sm text-red-600">
+                We couldn't send the email. Please try again later.
+              </p>
+            )}
             {resendSent ? (
               <p className="text-sm text-forest">Verification email sent — check your inbox.</p>
             ) : (
@@ -113,6 +130,7 @@ export function Login() {
               onClick={() => {
                 setUnverified(false);
                 setResendSent(false);
+                setResendFailed(false);
               }}
               className="text-sm text-gray-400 hover:text-gray-600"
             >
